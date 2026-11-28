@@ -31,6 +31,10 @@ The Angular web client loads REST snapshots and applies live readings by UTC sam
 
 Application defines `IMachineDataSource`, which returns a domain `MachineReading` for a supplied machine. The Infrastructure implementation maintains one seeded model per profile. The API's opt-in hosted worker samples the source using `TimeProvider` for UTC timestamps and monotonic scheduling. The shared telemetry processor evaluates Application alarm rules on each frame and uses scoped SQLite writes for batches and alarm transitions. [Simulation configuration](SIMULATION.md) · [Alarm persistence decision](../adr/0003-alarm-lifecycle.md)
 
+## Container deployment
+
+Docker Compose runs a single API with volumes for SQLite and the authentication key ring. Nginx serves the Angular build and proxies REST and SignalR over one HTTPS origin. [Container operations](CONTAINERS.md) · [Deployment decision](../adr/0007-compose-deployment.md)
+
 ## Verification
 
 Unit tests verify application and domain rules with fixed timestamps. API integration tests exercise the real pipeline through an in-process server. Persistence tests apply the migrations in isolated SQLite databases and verify the relationships, constraints, acknowledgement updates, and paged queries. Both suites use xUnit v3 on Microsoft.Testing.Platform with Coverlet for coverage. The [README](../../README.md) lists the restore, build, test, and format commands.
