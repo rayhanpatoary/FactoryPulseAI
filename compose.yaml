@@ -1,0 +1,91 @@
+name: factorypulse
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/FactoryPulse.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: "${FACTORYPULSE_ENVIRONMENT:-Production}"
+      ASPNETCORE_HTTP_PORTS: "8080"
+      AllowedHosts: "${FACTORYPULSE_ALLOWED_HOSTS:-localhost;127.0.0.1;[::1]}"
+      Database__Path: "${FACTORYPULSE_DATABASE_PATH:-/var/lib/factorypulse/data/factorypulse.db}"
+      Hosting__KeyRingPath: /var/lib/factorypulse/keys
+      Hosting__TrustedProxyAddress: "${FACTORYPULSE_PROXY_ADDRESS:-172.30.73.2}"
+      Simulation__Enabled: "${FACTORYPULSE_SIMULATION_ENABLED:-false}"
+      Simulation__SamplingInterval: "${FACTORYPULSE_SAMPLING_INTERVAL:-00:00:01}"
+      Simulation__PersistenceInterval: "${FACTORYPULSE_PERSISTENCE_INTERVAL:-00:00:05}"
+      RealtimeMonitoring__Enabled: "${FACTORYPULSE_REALTIME_ENABLED:-true}"
+      RealtimeMonitoring__AllowProduction: "${FACTORYPULSE_REALTIME_ALLOW_PRODUCTION:-false}"
+      Access__SessionMinutes: "${FACTORYPULSE_SESSION_MINUTES:-30}"
+      Logging__LogLevel__Default: "${FACTORYPULSE_LOG_LEVEL:-Information}"
+    volumes:
+      - database:/var/lib/factorypulse/data
+      - keys:/var/lib/factorypulse/keys
+    networks: [backend]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/8080
+          printf 'GET /health HTTP/1.0\r\n\r\n' >&3
+          read -r -t 3 status <&3
+          [[ "$$status" == *' 200 '* ]]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: src/FactoryPulse.Web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FACTORYPULSE_WEB_PORT:-8443}:8443"
+    volumes:
+      - type: bind
+        source: "${FACTORYPULSE_TLS_DIR:-./.local/containers/tls}/localhost.pem"
+        target: /run/tls/localhost.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${FACTORYPULSE_TLS_DIR:-./.local/containers/tls}/localhost.key"
+        target: /run/tls/localhost.key
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      edge:
+      backend:
+        ipv4_address: "${FACTORYPULSE_PROXY_ADDRESS:-172.30.73.2}"
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+    stop_grace_period: 15s
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/health']
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+networks:
+  edge:
+  backend:
+    internal: true
+    ipam:
+      config:
+        - subnet: "${FACTORYPULSE_BACKEND_SUBNET:-172.30.73.0/28}"
+          ip_range: "${FACTORYPULSE_BACKEND_POOL:-172.30.73.8/29}"
+
+volumes:
+  database:
+  keys:
