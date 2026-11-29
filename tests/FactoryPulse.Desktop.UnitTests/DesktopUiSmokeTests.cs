@@ -42,7 +42,11 @@ public sealed class DesktopUiSmokeTests
                 }
             });
             application.Run();
-        }) { IsBackground = true, Name = "WPF smoke test" };
+        })
+        {
+            IsBackground = true,
+            Name = "WPF smoke test"
+        };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         await completion.Task.WaitAsync(TimeSpan.FromSeconds(30), TestContext.Current.CancellationToken);
