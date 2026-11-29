@@ -7,6 +7,7 @@
     <Project Path="src/FactoryPulse.Infrastructure/FactoryPulse.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/FactoryPulse.Desktop.UnitTests/FactoryPulse.Desktop.UnitTests.csproj" />
     <Project Path="tests/FactoryPulse.IntegrationTests/FactoryPulse.IntegrationTests.csproj" />
     <Project Path="tests/FactoryPulse.UnitTests/FactoryPulse.UnitTests.csproj" />
   </Folder>
