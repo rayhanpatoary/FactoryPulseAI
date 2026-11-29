@@ -11,5 +11,7 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" />
     <PackageReference Include="Microsoft.Extensions.Http" />
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Resources/Strings.json" />
+    <InternalsVisibleTo Include="FactoryPulse.Desktop.UnitTests" />
   </ItemGroup>
 </Project>
