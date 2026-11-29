@@ -23,6 +23,21 @@ jobs:
       - run: dotnet test --solution FactoryPulse.Backend.slnf --no-build --coverlet
       - run: dotnet format FactoryPulse.Backend.slnf --verify-no-changes --no-restore
 
+  desktop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet restore tests/FactoryPulse.Desktop.UnitTests
+      - run: dotnet build tests/FactoryPulse.Desktop.UnitTests --no-restore -warnaserror
+      - run: dotnet test --project tests/FactoryPulse.Desktop.UnitTests --no-build --coverlet
+      - run: dotnet format src/FactoryPulse.Desktop/FactoryPulse.Desktop.csproj --verify-no-changes --no-restore
+      - run: dotnet format tests/FactoryPulse.Desktop.UnitTests/FactoryPulse.Desktop.UnitTests.csproj --verify-no-changes --no-restore
+
   web:
     runs-on: ubuntu-latest
     defaults:
