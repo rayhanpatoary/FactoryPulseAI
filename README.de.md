@@ -67,6 +67,10 @@ npm ci
 npm start
 ```
 
+## Mit Docker Compose starten
+
+Docker Compose stellt das Dashboard unter `https://localhost:8443` bereit und bindet die API an ein privates Netzwerk. Richten Sie vor dem Start der Dienste ein lokales TLS-Zertifikat ein, führen Sie die Migrationen aus und legen Sie ein Konto an. [Container einrichten und betreiben](docs/architecture/CONTAINERS.md)
+
 ## Konfiguration und Sicherheit
 
 ASP.NET Core lädt Standardwerte aus `appsettings.json` und validiert typisierte Einstellungen beim Start. Mit `Database__Path` wählen Sie eine beschreibbare SQLite-Datei, mit `ApplicationStatus__InstanceName` den Instanznamen und mit `AllowedHosts` die zulässigen Hostnamen. Verwenden Sie für Zugangsdaten in der Entwicklung .NET User Secrets und bei der Bereitstellung geschützte Umgebungsvariablen oder einen Secret-Provider. Zugangsdaten gehören nicht in die Versionsverwaltung.
@@ -96,7 +100,8 @@ dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
 | Authentifizierter SignalR-Stream für Messwerte und Alarmänderungen | Implementiert, für Production explizit aktivierbar |
 | Identity-Cookie-Sitzungen und rollenbasierter Zugriff | Implementiert |
 | Angular-Dashboard für die Maschinenüberwachung auf Deutsch und Englisch | Implementiert |
-| Prüfungen für API und Web-Client mit GitHub Actions | Konfiguriert |
+| Docker-Compose-Umgebung mit dauerhafter Speicherung der SQLite-Datenbank und der Sitzungsschlüssel | Implementiert |
+| Prüfungen für API, Web-Client und Container mit GitHub Actions | Konfiguriert |
 | WPF-Bedienoberfläche | Geplant |
 | Qualitätsprüfung, vorausschauende Analysen und automatisierte Bereitstellung | Geplant |
 
@@ -105,6 +110,6 @@ dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
 - **Telemetrie und Diagnose.** OPC UA für den lesenden Zugriff prüfen und weitere Datenquellen über Plugins anbinden.
 - **Bedienoberflächen.** Einen WPF-Desktop-Client für Maschinenzustände, Trends und Alarme entwickeln.
 - **Qualitätsprüfung und Analysen.** Kamerabasierte Qualitätsprüfung mit OpenCV ergänzen und vorausschauende Wartung mit ML.NET evaluieren.
-- **Bereitstellung und Betrieb.** Docker und Docker Compose ergänzen und Kubernetes für die Orchestrierung evaluieren.
+- **Bereitstellung und Betrieb.** Kubernetes für die Orchestrierung evaluieren.
 
 [Grundlegende Architekturentscheidung](docs/adr/0001-initial-architecture.md)

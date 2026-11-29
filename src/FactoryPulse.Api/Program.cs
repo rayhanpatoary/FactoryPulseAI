@@ -10,7 +10,9 @@ using FactoryPulse.Domain.Monitoring;
 using Microsoft.Extensions.Options;
 
 bool provisionUser = args is ["provision-user", ..];
-WebApplicationBuilder builder = WebApplication.CreateBuilder(provisionUser ? [] : args);
+bool databaseCommand = args is ["migrate-database"] or ["check-database"];
+WebApplicationBuilder builder = WebApplication.CreateBuilder(provisionUser || databaseCommand ? [] : args);
+bool behindProxy = builder.AddFactoryPulseHosting();
 
 builder.Services.AddControllersWithViews().AddJsonOptions(options => ConfigureMonitoringJson(options.JsonSerializerOptions));
 builder.Services.AddSignalR().AddJsonProtocol(options => ConfigureMonitoringJson(options.PayloadSerializerOptions));
@@ -55,9 +57,24 @@ if (provisionUser)
     return;
 }
 
+if (databaseCommand)
+{
+    Environment.ExitCode = await DatabaseCommand.RunAsync(app.Services, migrate: args[0] == "migrate-database");
+    await app.DisposeAsync();
+    return;
+}
+
+if (behindProxy)
+{
+    app.UseForwardedHeaders();
+}
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-app.UseHttpsRedirection();
+if (!behindProxy)
+{
+    app.UseHttpsRedirection();
+}
 app.Use(async (context, next) =>
 {
     if (context.Request.Path.StartsWithSegments("/api") || context.Request.Path.StartsWithSegments("/hubs"))

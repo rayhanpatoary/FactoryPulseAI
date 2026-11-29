@@ -67,6 +67,10 @@ npm ci
 npm start
 ```
 
+## Run with Docker Compose
+
+Docker Compose serves the dashboard at `https://localhost:8443` and keeps the API on a private network. Prepare a local TLS certificate, apply the migrations, and provision an account before starting the services. [Container setup and operations](docs/architecture/CONTAINERS.md)
+
 ## Configuration and security
 
 ASP.NET Core loads defaults from `appsettings.json` and validates typed settings at startup. Override `Database__Path` to select a writable SQLite file, `ApplicationStatus__InstanceName` to name the instance, and `AllowedHosts` to configure accepted host names. Use .NET User Secrets for development credentials and protected environment variables or a secret provider for deployments. Keep credentials out of version control.
@@ -96,7 +100,8 @@ dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
 | Authenticated SignalR stream for telemetry and alarm updates | Implemented with explicit Production opt-in |
 | Identity cookie sessions and role-based access | Implemented |
 | Angular monitoring dashboard with English and German localization | Implemented |
-| GitHub Actions validation for the API and web client | Configured |
+| Docker Compose stack with persistent SQLite and session keys | Implemented |
+| GitHub Actions validation for the API, web client, and containers | Configured |
 | WPF operator interface | Planned |
 | Quality inspection, predictive analytics, and deployment automation | Planned |
 
@@ -105,6 +110,6 @@ dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
 - **Telemetry and diagnostics.** Evaluate OPC UA for read-only data acquisition and support additional sources through plugins.
 - **Operator interfaces.** Build a WPF desktop client for machine status, trends, and alarms.
 - **Inspection and analytics.** Add camera-based quality inspection with OpenCV and evaluate predictive maintenance with ML.NET.
-- **Deployment and operations.** Add Docker and Docker Compose, and evaluate Kubernetes for orchestration.
+- **Deployment and operations.** Evaluate Kubernetes for orchestration.
 
 [Initial architecture decision](docs/adr/0001-initial-architecture.md)
