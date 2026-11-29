@@ -1,5 +1,8 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
+using FactoryPulse.Desktop.Services;
+using FactoryPulse.Desktop.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -22,14 +25,19 @@ public partial class App : System.Windows.Application
                 ContentRootPath = AppContext.BaseDirectory
             });
             builder.Services.AddSingleton<MainWindow>();
+            builder.Services.AddSingleton<IUiDispatcher>(new UiDispatcher(Dispatcher));
+            builder.AddDesktopServices();
             host = builder.Build();
             await host.StartAsync();
+            Resources["Labels"] = host.Services.GetRequiredService<Services.Localization>();
             MainWindow = host.Services.GetRequiredService<MainWindow>();
             MainWindow.Closing += CloseWindow;
             MainWindow.Show();
+            host.Services.GetRequiredService<ShellViewModel>().RefreshCommand.Execute(null);
         }
-        catch (Exception)
+        catch (Exception error)
         {
+            Trace.TraceError(error.ToString());
             MessageBox.Show("Check the desktop configuration. / Prüfen Sie die Desktop-Konfiguration.",
                 "FactoryPulse AI", MessageBoxButton.OK, MessageBoxImage.Error);
             await StopAsync();
@@ -48,6 +56,7 @@ public partial class App : System.Windows.Application
         closing = true;
         MainWindow.Closing -= CloseWindow;
         MainWindow.IsEnabled = false;
+        await Task.Yield();
         try
         {
             await StopAsync();
@@ -70,15 +79,26 @@ public partial class App : System.Windows.Application
         {
             await host.StopAsync(timeout.Token);
         }
+        catch (Exception error)
+        {
+            Trace.TraceError(error.ToString());
+        }
         finally
         {
-            if (host is IAsyncDisposable disposable)
+            try
             {
-                await disposable.DisposeAsync();
+                if (host is IAsyncDisposable disposable)
+                {
+                    await disposable.DisposeAsync();
+                }
+                else
+                {
+                    host.Dispose();
+                }
             }
-            else
+            catch (Exception error)
             {
-                host.Dispose();
+                Trace.TraceError(error.ToString());
             }
         }
     }
