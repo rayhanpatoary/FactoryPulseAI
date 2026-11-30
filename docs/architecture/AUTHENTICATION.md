@@ -33,8 +33,8 @@ Development and Testing offer `/hubs/monitoring` with the same cookie and monito
 From the repository root in PowerShell, apply the migrations before provisioning. Use the same `Database__Path` for the command and API when overriding the default. The command accepts a password on stdin and exits before starting any hosted services.
 
 ```powershell
-dotnet restore FactoryPulseAI.slnx
-dotnet build FactoryPulseAI.slnx --no-restore
+dotnet restore FactoryPulse.Backend.slnf
+dotnet build FactoryPulse.Backend.slnf --no-restore
 dotnet tool restore
 dotnet ef database update --project src/FactoryPulse.Infrastructure --startup-project src/FactoryPulse.Api --context FactoryPulseDbContext
 Read-Host 'Administrator password' -MaskInput |
@@ -50,4 +50,4 @@ For a deployment, provision accounts through a privileged host shell or a secret
 
 ## Verification
 
-Run `dotnet test --solution FactoryPulseAI.slnx --no-build` from the repository root and `npm test` and `npm run e2e` from the web project. The optional real-backend Playwright test uses an isolated account and reads `FACTORYPULSE_TEST_USERNAME` and `FACTORYPULSE_TEST_PASSWORD` from its environment. Set `FACTORYPULSE_WEB_LIVE` to `development` for live readings or `production` for REST fallback with simulation and the production hub disabled.
+Run `dotnet test --solution FactoryPulse.Backend.slnf --no-build` from the repository root and `npm test` and `npm run e2e` from the web project. The optional real-backend Playwright test uses an isolated account and reads `FACTORYPULSE_TEST_USERNAME` and `FACTORYPULSE_TEST_PASSWORD` from its environment. Set `FACTORYPULSE_WEB_LIVE` to `development` for live readings or `production` for REST fallback with simulation and the production hub disabled.

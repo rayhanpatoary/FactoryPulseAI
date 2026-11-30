@@ -35,8 +35,8 @@ Der Simulator implementiert die Schnittstelle zur Maschinendatenerfassung. Die M
 Verwenden Sie das in [global.json](global.json) festgelegte .NET-10-SDK. Derzeit gilt Version 10.0.404 mit Patch-Updates innerhalb desselben SDK-Featurebands. Führen Sie die Befehle in PowerShell aus dem Repository-Stammverzeichnis aus. Unter Windows können Sie bei einer lokalen SDK-Installation unter `.dotnet/` statt `dotnet` den Pfad `.\.dotnet\dotnet.exe` verwenden.
 
 ```powershell
-dotnet restore FactoryPulseAI.slnx
-dotnet build FactoryPulseAI.slnx --no-restore
+dotnet restore FactoryPulse.Backend.slnf
+dotnet build FactoryPulse.Backend.slnf --no-restore
 ```
 
 Für die lokale SQLite-Datenbank stellen Sie das im Repository versionierte EF-Werkzeug wieder her und führen die Migration explizit aus. Das Datenbankverzeichnis muss beschreibbar sein. [Datenbank und Migrationen](docs/architecture/DATABASE.md)
@@ -71,6 +71,10 @@ npm start
 
 Docker Compose stellt das Dashboard unter `https://localhost:8443` bereit und bindet die API an ein privates Netzwerk. Richten Sie vor dem Start der Dienste ein lokales TLS-Zertifikat ein, führen Sie die Migrationen aus und legen Sie ein Konto an. [Container einrichten und betreiben](docs/architecture/CONTAINERS.md)
 
+## Windows-Desktop-Client
+
+Der WPF-Client zeigt Maschinenzustände, Messwerte und Alarme auf Deutsch und Englisch an. Der Zugriff auf geschützte Live-Daten setzt eine native Anmeldung voraus, die das Backend unterstützen muss. [Desktop-Client einrichten und testen](docs/architecture/DESKTOP.md)
+
 ## Konfiguration und Sicherheit
 
 ASP.NET Core lädt Standardwerte aus `appsettings.json` und validiert typisierte Einstellungen beim Start. Mit `Database__Path` wählen Sie eine beschreibbare SQLite-Datei, mit `ApplicationStatus__InstanceName` den Instanznamen und mit `AllowedHosts` die zulässigen Hostnamen. Verwenden Sie für Zugangsdaten in der Entwicklung .NET User Secrets und bei der Bereitstellung geschützte Umgebungsvariablen oder einen Secret-Provider. Zugangsdaten gehören nicht in die Versionsverwaltung.
@@ -84,8 +88,8 @@ Unter `AlarmDetection` lassen sich Auslöse- und Rücksetzgrenzen einstellen. Al
 Die xUnit-Tests prüfen Fachregeln, die HTTP-Pipeline mit WebApplicationFactory sowie Migrationen und Abfragen mit isolierten SQLite-Datenbanken. Die Tests laufen auf Microsoft.Testing.Platform. Coverlet erfasst die Testabdeckung. Zentrale Paketversionierung, Nullable Reference Types, .NET-Analyzer und `dotnet format` sorgen für einheitliche Build-Prüfungen. [Technische Anforderungen](docs/REQUIREMENTS.md)
 
 ```powershell
-dotnet test --solution FactoryPulseAI.slnx --no-build --coverlet
-dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
+dotnet test --solution FactoryPulse.Backend.slnf --no-build --coverlet
+dotnet format FactoryPulse.Backend.slnf --verify-no-changes --no-restore
 ```
 
 ## Implementierungsstand
@@ -101,14 +105,14 @@ dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
 | Identity-Cookie-Sitzungen und rollenbasierter Zugriff | Implementiert |
 | Angular-Dashboard für die Maschinenüberwachung auf Deutsch und Englisch | Implementiert |
 | Docker-Compose-Umgebung mit dauerhafter Speicherung der SQLite-Datenbank und der Sitzungsschlüssel | Implementiert |
-| Prüfungen für API, Web-Client und Container mit GitHub Actions | Konfiguriert |
-| WPF-Bedienoberfläche | Geplant |
+| Prüfungen für API, Web-Client, Desktop-Client und Container mit GitHub Actions | Konfiguriert |
+| WPF-Bedienoberfläche | Implementiert. Native Anmeldung steht aus |
 | Qualitätsprüfung, vorausschauende Analysen und automatisierte Bereitstellung | Geplant |
 
 ## Roadmap
 
 - **Telemetrie und Diagnose.** OPC UA für den lesenden Zugriff prüfen und weitere Datenquellen über Plugins anbinden.
-- **Bedienoberflächen.** Einen WPF-Desktop-Client für Maschinenzustände, Trends und Alarme entwickeln.
+- **Bedienoberflächen.** Eine unterstützte native Anmeldung für die Überwachung mit dem Windows-Desktop-Client ergänzen.
 - **Qualitätsprüfung und Analysen.** Kamerabasierte Qualitätsprüfung mit OpenCV ergänzen und vorausschauende Wartung mit ML.NET evaluieren.
 - **Bereitstellung und Betrieb.** Kubernetes für die Orchestrierung evaluieren.
 

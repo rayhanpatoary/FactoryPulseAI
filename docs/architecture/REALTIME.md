@@ -71,4 +71,4 @@ The API implements the Application publisher with SignalR's `IHubContext`. Each 
 
 Apply the migrations, provision an account, and start the HTTPS profile with the simulator enabled to stream readings. Sign in to the dashboard and check its live connection status. [Local provisioning](AUTHENTICATION.md) · [Simulator settings](SIMULATION.md)
 
-Run `dotnet test --solution FactoryPulseAI.slnx --no-build` after building to exercise SignalR connections, payloads, alarm commits, disconnect cleanup, and the environment restriction with an in-process server and controlled simulator time.
+Run `dotnet test --solution FactoryPulse.Backend.slnf --no-build` after building to exercise SignalR connections, payloads, alarm commits, disconnect cleanup, and the environment restriction with an in-process server and controlled simulator time.

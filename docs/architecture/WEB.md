@@ -7,8 +7,8 @@ The Angular client in `src/FactoryPulse.Web` shows simulated machine status, liv
 Use Node.js 24, npm, and the .NET SDK pinned in `global.json`. Follow these commands in PowerShell from the repository root. If using the workspace-local Windows SDK, substitute `./.dotnet/dotnet.exe` for `dotnet`. Provision a local account after applying the migrations and before opening the dashboard. Omit the simulation override or set it to `false` to run with the stored machine data alone. [Account provisioning](AUTHENTICATION.md)
 
 ```powershell
-dotnet restore FactoryPulseAI.slnx
-dotnet build FactoryPulseAI.slnx --no-restore
+dotnet restore FactoryPulse.Backend.slnf
+dotnet build FactoryPulse.Backend.slnf --no-restore
 dotnet tool restore
 dotnet ef database update --project src/FactoryPulse.Infrastructure --startup-project src/FactoryPulse.Api --context FactoryPulseDbContext
 dotnet dev-certs https --trust

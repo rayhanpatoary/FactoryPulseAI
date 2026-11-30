@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:display="clr-namespace:FactoryPulse.Desktop.Views"
+                    xmlns:vm="clr-namespace:FactoryPulse.Desktop.ViewModels">
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+        <StackPanel MaxWidth="740" HorizontalAlignment="Left">
+            <Border Style="{StaticResource Panel}" MinWidth="380">
+                <StackPanel>
+                    <TextBlock Text="{Binding [ApiAddress], Source={StaticResource Labels}}" Style="{StaticResource Section}" />
+                    <TextBlock Text="{Binding ApiAddress}" Margin="0,8,0,4" Foreground="{StaticResource Accent}" />
+                    <TextBlock Text="{Binding [SettingsHint], Source={StaticResource Labels}}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Panel}" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="{Binding [Language], Source={StaticResource Labels}}" Style="{StaticResource Section}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="{Binding [English], Source={StaticResource Labels}}" CommandParameter="en" Margin="0,0,8,0"
+                                AutomationProperties.AutomationId="ChooseEnglish"
+                                Command="{Binding DataContext.SetLanguageCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <Button Content="{Binding [German], Source={StaticResource Labels}}" CommandParameter="de"
+                                AutomationProperties.AutomationId="ChooseGerman"
+                                Command="{Binding DataContext.SetLanguageCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

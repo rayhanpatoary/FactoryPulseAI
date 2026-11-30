@@ -8,8 +8,10 @@ FactoryPulse AI starts as a modular monolith with one deployable ASP.NET Core pr
 | `FactoryPulse.Application` | Use cases and boundary contracts | Domain |
 | `FactoryPulse.Infrastructure` | SQLite persistence and the simulated machine data source | Application, Domain |
 | `FactoryPulse.Api` | HTTP endpoints, middleware, dependency registration and simulation hosting | Application, Infrastructure |
+| `FactoryPulse.Desktop` | WPF monitoring client and Windows application host | None |
 | `FactoryPulse.UnitTests` | Application, domain and simulator behavior in isolation | Application, Domain, Infrastructure |
 | `FactoryPulse.IntegrationTests` | API behavior and relational persistence | API, Infrastructure |
+| `FactoryPulse.Desktop.UnitTests` | Desktop transport, presentation state and Windows UI smoke test | Desktop |
 
 Infrastructure maps the domain entities to SQLite through `FactoryPulseDbContext`. The API registers the scoped context and history queries using validated database path options. EF Core tooling uses the API as its startup project so it resolves the same configuration and provider. Schema migrations run explicitly as a setup or deployment step. [Database design and migration commands](DATABASE.md).
 
@@ -24,6 +26,8 @@ The alarm controller uses `IAlarmManagement` to query SQLite and record the firs
 The API hosts Identity and enforces role policies for REST and the read-only SignalR hub. Production SignalR requires explicit opt-in. The simulator and alarm persistence use the Application publisher port to distribute readings and committed alarm lifecycle events. [Authentication](AUTHENTICATION.md) · [Real-time contracts](REALTIME.md)
 
 The Angular web client loads REST snapshots and applies live readings by UTC sample time. It keeps histories paginated, caps the samples used by each chart, and presents REST state when the hub is unavailable. [Web dashboard](WEB.md) · [Client integration decision](../adr/0005-web-monitoring-client.md)
+
+The Windows WPF client uses the monitoring API through typed REST and SignalR services. It reconciles live data with REST snapshots and localizes presentation at runtime. Protected desktop monitoring requires a native authentication flow on the backend. [Windows desktop client](DESKTOP.md) · [Native client decision](../adr/0008-native-monitoring-client.md)
 
 `GET /health` uses ASP.NET Core health checks to report process liveness. Dependency readiness checks belong in a later stage when external dependencies exist. The host provides structured logging and a centralized exception handler with ProblemDetails. Development exposes OpenAPI and uses a loopback HTTPS launch profile. The integration suite runs under `Testing` with TestServer and requires no development certificate. Production inherits base settings and can receive protected settings at deployment time.
 

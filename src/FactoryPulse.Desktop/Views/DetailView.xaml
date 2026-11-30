@@ -1,0 +1,106 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:display="clr-namespace:FactoryPulse.Desktop.Views"
+                    xmlns:vm="clr-namespace:FactoryPulse.Desktop.ViewModels">
+    <DataTemplate DataType="{x:Type vm:DetailViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,12">
+                    <ContentControl DockPanel.Dock="Right" Content="{Binding DataContext.Fleet, RelativeSource={RelativeSource AncestorType=Window}}"
+                                ContentTemplate="{DynamicResource MachinePicker}" />
+                    <TextBlock Text="{Binding [Machine], Source={StaticResource Labels}}" Style="{StaticResource Section}" />
+                </DockPanel>
+                <TextBlock Text="{Binding [SelectMachine], Source={StaticResource Labels}}" Margin="0,0,0,10">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Machine}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Machine}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Border Style="{StaticResource Panel}" Margin="0,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Machine.Name}" FontSize="25" FontWeight="SemiBold" />
+                            <WrapPanel Margin="0,4,0,0">
+                                <TextBlock Text="{Binding Machine.MachineCode}" Foreground="{StaticResource Accent}" Margin="0,0,14,0" />
+                                <TextBlock Text="{display:Display Path=Status}" Margin="0,0,14,0" />
+                                <TextBlock Text="{Binding Machine.MachineType}" Margin="0,0,14,0" />
+                                <TextBlock Text="{Binding Machine.Location}" />
+                            </WrapPanel>
+                            <TextBlock Text="{Binding Machine.Description}" Style="{StaticResource Caption}"
+                                       TextWrapping="Wrap" Margin="0,3,0,0" />
+                            <TextBlock Text="{display:Display Path=Latest.TimestampUtc}" Style="{StaticResource Caption}"
+                                       Margin="0,8,0,0" AutomationProperties.Name="{Binding [LastUpdate], Source={StaticResource Labels}}" />
+                            <UniformGrid Columns="5" Margin="0,12,0,0">
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding [Temperature], Source={StaticResource Labels}}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{display:Display Path=Latest.Temperature}" FontSize="21" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding [Vibration], Source={StaticResource Labels}}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{display:Display Path=Latest.Vibration}" FontSize="21" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding [Rpm], Source={StaticResource Labels}}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{display:Display Path=Latest.Rpm}" FontSize="21" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding [Torque], Source={StaticResource Labels}}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{display:Display Path=Latest.Torque}" FontSize="21" FontWeight="SemiBold" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding [ToolWear], Source={StaticResource Labels}}" Style="{StaticResource Caption}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{display:Display Path=Latest.ToolWear, Kind=Percent}" FontSize="21" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="{Binding [Trends], Source={StaticResource Labels}}" Style="{StaticResource Section}" Margin="0,0,0,8" />
+                    <UniformGrid Columns="3" Margin="0,0,-8,14">
+                        <Border Style="{StaticResource Panel}" Padding="8" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding [Temperature], Source={StaticResource Labels}}" Style="{StaticResource Caption}" />
+                                <display:TelemetryChart Metric="Temperature" Samples="{Binding Readings}" Height="120"
+                                                        AutomationProperties.Name="{Binding [Temperature], Source={StaticResource Labels}}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Panel}" Padding="8" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding [Vibration], Source={StaticResource Labels}}" Style="{StaticResource Caption}" />
+                                <display:TelemetryChart Metric="Vibration" Samples="{Binding Readings}" Height="120"
+                                                        AutomationProperties.Name="{Binding [Vibration], Source={StaticResource Labels}}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Panel}" Padding="8" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding [Rpm], Source={StaticResource Labels}}" Style="{StaticResource Caption}" />
+                                <display:TelemetryChart Metric="Rpm" Samples="{Binding Readings}" Height="120"
+                                                        AutomationProperties.Name="{Binding [Rpm], Source={StaticResource Labels}}" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                    <TextBlock Text="{Binding [Recent], Source={StaticResource Labels}}" Style="{StaticResource Section}" Margin="0,0,0,8" />
+                    <ContentControl Content="{Binding Readings}" ContentTemplate="{DynamicResource ReadingsGrid}"
+                                    Height="210" Margin="0,0,0,14" />
+                    <TextBlock Text="{Binding [RelatedAlarms], Source={StaticResource Labels}}" Style="{StaticResource Section}" Margin="0,0,0,8" />
+                    <ContentControl Content="{Binding Alarms}" ContentTemplate="{DynamicResource AlarmsGrid}"
+                                    Height="190" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+</ResourceDictionary>

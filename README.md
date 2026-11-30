@@ -35,8 +35,8 @@ The simulator implements the application's machine data-source contract. The mod
 Use the .NET 10 SDK specified in [global.json](global.json), currently 10.0.404 with patch roll-forward within its feature band. Run the commands from the repository root in PowerShell. If the SDK is installed under `.dotnet/` on Windows, use `.\.dotnet\dotnet.exe` in place of `dotnet`.
 
 ```powershell
-dotnet restore FactoryPulseAI.slnx
-dotnet build FactoryPulseAI.slnx --no-restore
+dotnet restore FactoryPulse.Backend.slnf
+dotnet build FactoryPulse.Backend.slnf --no-restore
 ```
 
 To initialize SQLite, restore the repository-local EF tool and apply the migration explicitly. The database directory must be writable. [Database and migration guide](docs/architecture/DATABASE.md)
@@ -71,6 +71,10 @@ npm start
 
 Docker Compose serves the dashboard at `https://localhost:8443` and keeps the API on a private network. Prepare a local TLS certificate, apply the migrations, and provision an account before starting the services. [Container setup and operations](docs/architecture/CONTAINERS.md)
 
+## Windows desktop client
+
+The WPF client provides English and German monitoring views for machine status, telemetry and alarms. Access to protected live data requires a native sign-in flow on the backend. [Desktop setup and testing](docs/architecture/DESKTOP.md)
+
 ## Configuration and security
 
 ASP.NET Core loads defaults from `appsettings.json` and validates typed settings at startup. Override `Database__Path` to select a writable SQLite file, `ApplicationStatus__InstanceName` to name the instance, and `AllowedHosts` to configure accepted host names. Use .NET User Secrets for development credentials and protected environment variables or a secret provider for deployments. Keep credentials out of version control.
@@ -84,8 +88,8 @@ The `AlarmDetection` settings control trigger and clear limits. Users with the O
 xUnit tests exercise domain rules, the HTTP pipeline through WebApplicationFactory, and migrations and queries against isolated SQLite databases. Microsoft.Testing.Platform runs the suite, and Coverlet collects coverage. Central package version management, nullable reference types, .NET analyzers, and `dotnet format` support consistent builds. [Engineering requirements](docs/REQUIREMENTS.md)
 
 ```powershell
-dotnet test --solution FactoryPulseAI.slnx --no-build --coverlet
-dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
+dotnet test --solution FactoryPulse.Backend.slnf --no-build --coverlet
+dotnet format FactoryPulse.Backend.slnf --verify-no-changes --no-restore
 ```
 
 ## Implementation status
@@ -101,14 +105,14 @@ dotnet format FactoryPulseAI.slnx --verify-no-changes --no-restore
 | Identity cookie sessions and role-based access | Implemented |
 | Angular monitoring dashboard with English and German localization | Implemented |
 | Docker Compose stack with persistent SQLite and session keys | Implemented |
-| GitHub Actions validation for the API, web client, and containers | Configured |
-| WPF operator interface | Planned |
+| GitHub Actions validation for the API, web client, desktop client, and containers | Configured |
+| WPF operator interface | Implemented. Native authenticated access pending |
 | Quality inspection, predictive analytics, and deployment automation | Planned |
 
 ## Roadmap
 
 - **Telemetry and diagnostics.** Evaluate OPC UA for read-only data acquisition and support additional sources through plugins.
-- **Operator interfaces.** Build a WPF desktop client for machine status, trends, and alarms.
+- **Operator interfaces.** Add a supported native sign-in flow for Windows desktop monitoring.
 - **Inspection and analytics.** Add camera-based quality inspection with OpenCV and evaluate predictive maintenance with ML.NET.
 - **Deployment and operations.** Evaluate Kubernetes for orchestration.
 

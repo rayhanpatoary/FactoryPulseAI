@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "FactoryPulseAI.slnx",
+    "projects": [
+      "tests/FactoryPulse.IntegrationTests/FactoryPulse.IntegrationTests.csproj",
+      "tests/FactoryPulse.UnitTests/FactoryPulse.UnitTests.csproj"
+    ]
+  }
+}
